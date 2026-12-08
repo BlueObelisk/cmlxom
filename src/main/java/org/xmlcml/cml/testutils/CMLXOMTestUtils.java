@@ -130,7 +130,7 @@ public final class CMLXOMTestUtils implements CMLConstants {
 		try {
 			assertEqualsIncludingFloat(message, refNode, testNode, eps);
 		} catch (AssertionError e) {
-			logger.warn(e);
+			logger.warn("XML comparison failed: {}", e.getMessage(), e);
 			reportXMLDiffInFull(message, e.getMessage(), refNode, testNode);
 		}
 	}
