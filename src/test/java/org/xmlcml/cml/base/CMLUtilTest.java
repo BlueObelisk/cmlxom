@@ -32,8 +32,6 @@ import nu.xom.Text;
 import nu.xom.XPathContext;
 
 import org.apache.commons.io.output.ByteArrayOutputStream;
-import org.apache.logging.log4j.Level;
-import org.apache.logging.log4j.core.config.Configurator;
 import org.junit.Assert;
 import org.junit.Test;
 import org.slf4j.Logger;
@@ -50,9 +48,6 @@ import org.xmlcml.euclid.Util;
  */
 public class CMLUtilTest {
 	private static Logger LOG = LoggerFactory.getLogger(CMLUtilTest.class);
-	static {
-        Configurator.setLevel(LOG, Level.DEBUG);
-	}
 
 	/**
 	 * Test method for 'org.xmlcml.cml.base.CMLUtil.checkPrefixedName(String)'

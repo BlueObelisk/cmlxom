@@ -31,8 +31,6 @@ import nu.xom.Elements;
 import nu.xom.Node;
 import nu.xom.Nodes;
 
-import org.apache.logging.log4j.Level;
-import org.apache.logging.log4j.core.config.Configurator;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.xmlcml.cml.attribute.IdAttribute;
@@ -100,7 +98,6 @@ public class CMLMolecule
 	// / @cond DOXYGEN_STATIC_BLOCK_WORKAROUND
 	static {
 		logger = LoggerFactory.getLogger(CMLMolecule.class);
-        Configurator.setLevel(logger, Level.INFO);
 	}
 
 	// ancillary elements or helpers

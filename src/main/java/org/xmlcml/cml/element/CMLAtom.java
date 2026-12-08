@@ -24,8 +24,6 @@ import nu.xom.Element;
 import nu.xom.Node;
 import nu.xom.ParentNode;
 
-import org.apache.logging.log4j.Level;
-import org.apache.logging.log4j.core.config.Configurator;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.xmlcml.cml.base.CMLElement;
@@ -51,9 +49,6 @@ public class CMLAtom extends AbstractAtom {
     final static Logger LOG = LoggerFactory.getLogger(CMLAtom.class);
 	/** namespaced element name.*/
 	public final static String NS = C_E+TAG;
-    static {
-        Configurator.setLevel(LOG, Level.WARN);
-    };
 
     List<CMLAtom> ligandAtoms = null;
     List<CMLBond> ligandBonds = null;
