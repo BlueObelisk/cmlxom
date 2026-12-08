@@ -23,7 +23,8 @@ import nu.xom.Element;
 import nu.xom.Elements;
 import nu.xom.Nodes;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.cml.base.CMLConstants;
 import org.xmlcml.cml.base.CMLElement;
 import org.xmlcml.cml.base.CMLElements;
@@ -165,7 +166,7 @@ public class CMLReaction extends AbstractReaction implements ReactionComponent {
 
     }
 
-    final static Logger logger = Logger.getLogger(CMLReaction.class.getName());
+    final static Logger logger = LoggerFactory.getLogger(CMLReaction.class.getName());
 
     /**
      * gets an id for generic product or product context.

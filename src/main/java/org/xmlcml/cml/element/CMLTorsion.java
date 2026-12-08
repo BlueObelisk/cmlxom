@@ -26,7 +26,8 @@ import java.util.Map;
 import nu.xom.Element;
 import nu.xom.Nodes;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.cml.base.CMLConstants;
 import org.xmlcml.cml.base.CMLElement;
 import org.xmlcml.cml.base.CMLElements;
@@ -41,7 +42,7 @@ import org.xmlcml.euclid.Util;
  */
 public class CMLTorsion extends AbstractTorsion {
 
-    final static Logger logger = Logger.getLogger(CMLTorsion.class.getName());
+    final static Logger logger = LoggerFactory.getLogger(CMLTorsion.class.getName());
 
 	/** namespaced element name.*/
 	public final static String NS = C_E+TAG;

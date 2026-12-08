@@ -45,7 +45,8 @@ import nu.xom.Text;
 import nu.xom.XPathContext;
 import nu.xom.canonical.Canonicalizer;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xml.sax.XMLReader;
 import org.xmlcml.cml.element.CMLMolecule;
 import org.xmlcml.euclid.Util;
@@ -63,7 +64,7 @@ import org.xmlcml.euclid.Util;
 public abstract class CMLUtil implements CMLConstants {
 	private static final String DUMMY = "dummy";
 
-	private static Logger LOG = Logger.getLogger(CMLUtil.class);
+	private static Logger LOG = LoggerFactory.getLogger(CMLUtil.class);
 	
 	public final static String DTD = ".dtd\">";
 
@@ -872,7 +873,7 @@ public abstract class CMLUtil implements CMLConstants {
 			throw new RuntimeException("Parsing failed: "+refNodeXML);
 		}
 		String message = equalsCanonically(refElement, testElement, stripWhite, "/");
-		LOG.trace("EQCAN "+message);
+		LOG.trace("EQCAN {}", message);
 		return message;
 	}
 	
@@ -1027,7 +1028,7 @@ public abstract class CMLUtil implements CMLConstants {
 				}
 			}
 		}
-		LOG.trace("ATT MS "+message);
+		LOG.trace("ATT MS {}", message);
 		return message;
 	}
 	
@@ -1104,7 +1105,7 @@ public abstract class CMLUtil implements CMLConstants {
 				message = "PI targets at ("+xpath+") differ: "+refTarget+" != "+testTarget;
 			}
 		} else {
-			LOG.warn("Unknown XML element in comparison: "+refNode.getClass());
+			LOG.warn("Unknown XML element in comparison: {}", refNode.getClass());
 		}
 		return message;
 	}

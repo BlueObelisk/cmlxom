@@ -24,7 +24,8 @@ import java.util.Map;
 import nu.xom.Element;
 import nu.xom.Node;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.cml.base.CMLConstants;
 import org.xmlcml.cml.base.CMLElement;
 import org.xmlcml.cml.base.CMLElements;
@@ -37,7 +38,7 @@ import org.xmlcml.euclid.Util;
  */
 public class CMLMap extends org.xmlcml.cml.element.AbstractMap {
 	@SuppressWarnings("unused")
-	private static Logger LOG = Logger.getLogger(CMLMap.class);
+	private static Logger LOG = LoggerFactory.getLogger(CMLMap.class);
 
 
     /** direction of link */
@@ -104,7 +105,7 @@ public class CMLMap extends org.xmlcml.cml.element.AbstractMap {
         }
     }
 
-    static Logger logger = Logger.getLogger(CMLMap.class.getName());
+    static Logger logger = LoggerFactory.getLogger(CMLMap.class.getName());
 
     protected CMLMolecule molecule;
 

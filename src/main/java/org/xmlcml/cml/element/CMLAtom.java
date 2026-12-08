@@ -24,8 +24,10 @@ import nu.xom.Element;
 import nu.xom.Node;
 import nu.xom.ParentNode;
 
-import org.apache.log4j.Level;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.Level;
+import org.apache.logging.log4j.core.config.Configurator;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.cml.base.CMLElement;
 import org.xmlcml.euclid.Point3;
 import org.xmlcml.euclid.Real2;
@@ -46,11 +48,11 @@ import org.xmlcml.molutil.ChemicalElement.Type;
  */
 public class CMLAtom extends AbstractAtom {
 
-    final static Logger LOG = Logger.getLogger(CMLAtom.class);
+    final static Logger LOG = LoggerFactory.getLogger(CMLAtom.class);
 	/** namespaced element name.*/
 	public final static String NS = C_E+TAG;
     static {
-        LOG.setLevel(Level.WARN);
+        Configurator.setLevel(LOG, Level.WARN);
     };
 
     List<CMLAtom> ligandAtoms = null;

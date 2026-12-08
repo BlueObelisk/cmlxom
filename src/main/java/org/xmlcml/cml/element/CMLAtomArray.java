@@ -25,7 +25,8 @@ import java.util.Map;
 import nu.xom.Element;
 import nu.xom.ParentNode;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.cml.base.CMLConstants;
 import org.xmlcml.cml.base.CMLElement;
 import org.xmlcml.cml.base.CMLElements;
@@ -40,9 +41,9 @@ import org.xmlcml.euclid.Util;
  *
  */
 public class CMLAtomArray extends AbstractAtomArray {
-	private static Logger LOG = Logger.getLogger(CMLAtomArray.class);
+	private static Logger LOG = LoggerFactory.getLogger(CMLAtomArray.class);
 
-    final static Logger logger = Logger.getLogger(CMLAtomArray.class);
+    final static Logger logger = LoggerFactory.getLogger(CMLAtomArray.class);
 	/** namespaced element name.*/
 	public final static String NS = C_E+TAG;
 
@@ -524,7 +525,7 @@ public class CMLAtomArray extends AbstractAtomArray {
             throw new RuntimeException("null elementType");
         }
         List<CMLAtom> atomList = this.getAtoms(value.length, "elementType");
-        LOG.debug("ATOM "+this.getAtoms().size());
+        LOG.debug("ATOM {}", this.getAtoms().size());
         int i = 0;
         for (CMLAtom atom : atomList) {
             atom.setElementType(value[i++]);

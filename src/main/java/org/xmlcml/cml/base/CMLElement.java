@@ -38,7 +38,8 @@ import nu.xom.ParentNode;
 import nu.xom.Serializer;
 import nu.xom.Text;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.cml.attribute.RefAttribute;
 import org.xmlcml.cml.base.CMLLog.Severity;
 import org.xmlcml.euclid.Util;
@@ -52,7 +53,7 @@ import org.xmlcml.euclid.Util;
  */
 public class CMLElement extends Element implements CMLConstants, Comparable<CMLElement>, HasId {
 
-	public final static Logger LOG = Logger.getLogger(Element.class);
+	public final static Logger LOG = LoggerFactory.getLogger(CMLElement.class);
 	
     /** hybridisation - from whatever source */
     public enum Hybridization {
@@ -115,7 +116,7 @@ public class CMLElement extends Element implements CMLConstants, Comparable<CMLE
         }
     }
 
-    final static Logger logger = Logger.getLogger(CMLElement.class);
+    final static Logger logger = LoggerFactory.getLogger(CMLElement.class);
     final static String ID = "id";
 
     private Map<String, Object> propertyMap;
@@ -1263,7 +1264,7 @@ public class CMLElement extends Element implements CMLConstants, Comparable<CMLE
 		CMLElement element = null;
 		try {
 			File infil = new File(ref);
-			LOG.trace("dereferencing: "+infil.getAbsolutePath());
+			LOG.trace("dereferencing: {}", infil.getAbsolutePath());
 			if (!infil.exists()) {
 				throw new RuntimeException("Cannot find file: "+infil.getAbsolutePath());
 			}

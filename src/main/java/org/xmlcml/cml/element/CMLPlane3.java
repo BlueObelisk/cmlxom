@@ -19,7 +19,9 @@ package org.xmlcml.cml.element;
 
 
 import nu.xom.Element;
-import org.apache.log4j.Logger;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.cml.base.CMLElement;
 import org.xmlcml.euclid.EuclidRuntimeException;
 import org.xmlcml.euclid.Line3;
@@ -38,7 +40,7 @@ public class CMLPlane3 extends AbstractPlane3 {
 	/** namespaced element name.*/
 	public final static String NS = C_E+TAG;
 
-    private final static Logger LOG = Logger.getLogger(CMLPlane3.class.getName());
+    private final static Logger LOG = LoggerFactory.getLogger(CMLPlane3.class.getName());
 
     /**
      * default. do not use.

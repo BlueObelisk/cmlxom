@@ -31,8 +31,9 @@ import nu.xom.ProcessingInstruction;
 import nu.xom.Text;
 import nu.xom.tests.XOMTestCase;
 
-import org.apache.log4j.Logger;
 import org.junit.Assert;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.euclid.Util;
 
 /**
@@ -48,7 +49,7 @@ import org.xmlcml.euclid.Util;
 public final class CMLXOMTestUtils {
 
 	/** logger */
-	public final static Logger logger = Logger.getLogger(CMLXOMTestUtils.class
+	public final static Logger logger = LoggerFactory.getLogger(CMLXOMTestUtils.class
 			.getName());
 
 	/** root of tests. */

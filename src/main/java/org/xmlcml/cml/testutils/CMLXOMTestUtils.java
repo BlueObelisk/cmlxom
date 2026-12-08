@@ -38,9 +38,10 @@ import nu.xom.ProcessingInstruction;
 import nu.xom.Text;
 import nu.xom.tests.XOMTestCase;
 
-import org.apache.log4j.Logger;
 import org.joda.time.DateTime;
 import org.junit.Assert;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.cml.base.CMLBuilder;
 import org.xmlcml.cml.base.CMLConstants;
 import org.xmlcml.cml.base.CMLElement;
@@ -83,7 +84,7 @@ import org.xmlcml.euclid.Vector3;
 public final class CMLXOMTestUtils implements CMLConstants {
 
 	/** logger */
-	public final static Logger logger = Logger.getLogger(CMLXOMTestUtils.class);
+	public final static Logger logger = LoggerFactory.getLogger(CMLXOMTestUtils.class);
 
 	public static final String OUTPUT_DIR_NAME = "target/test-outputs";
 

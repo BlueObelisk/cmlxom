@@ -16,7 +16,8 @@
 
 package org.xmlcml.cml.element.main;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * provides communal resources for testing. e.g. files and moelcules subclassed
@@ -25,6 +26,6 @@ import org.apache.log4j.Logger;
 
 public abstract class GeomTestBase {
 
-	final static Logger logger = Logger.getLogger(GeomTestBase.class.getName());
+	final static Logger logger = LoggerFactory.getLogger(GeomTestBase.class.getName());
 
 }

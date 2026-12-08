@@ -25,7 +25,8 @@ import java.util.Map;
 
 import nu.xom.Element;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.cml.base.CMLBuilder;
 import org.xmlcml.cml.base.CMLElement;
 import org.xmlcml.cml.base.CMLElements;
@@ -35,7 +36,7 @@ import org.xmlcml.cml.base.CMLUtil;
  * user-modifiable class supporting dictionary. *
  */
 public class CMLDictionary extends AbstractDictionary {
-	private final static Logger LOG = Logger.getLogger(CMLDictionary.class);
+	private final static Logger LOG = LoggerFactory.getLogger(CMLDictionary.class);
 
 	/** namespaced element name.*/
 	public final static String NS = C_E+TAG;
@@ -92,7 +93,7 @@ public class CMLDictionary extends AbstractDictionary {
 					entryMap.put(id, entry);
 				}
 			}
-			LOG.trace("Created dictionary with entries: "+entryNodes.size());
+			LOG.trace("Created dictionary with entries: {}", entryNodes.size());
 		} 
 		return entryMap.size();
 	}

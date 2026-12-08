@@ -23,8 +23,9 @@ import java.util.List;
 import nu.xom.Attribute;
 import nu.xom.Element;
 
-import org.apache.log4j.Logger;
 import org.joda.time.DateTime;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.cml.attribute.DelimiterAttribute;
 import org.xmlcml.cml.attribute.DelimiterAttribute.Action;
 import org.xmlcml.cml.attribute.NamespaceRefAttribute;
@@ -51,7 +52,7 @@ import org.xmlcml.euclid.Util;
 public class CMLArray extends AbstractArray implements HasUnits, HasArraySize,
 		HasDataType, HasDictRef, HasDelimiter {
 
-	static Logger logger = Logger.getLogger(CMLArray.class);
+	static Logger logger = LoggerFactory.getLogger(CMLArray.class);
 	/** namespaced element name. */
 	public final static String NS = C_E + TAG;
 	private DelimiterAttribute delimiterAttribute = null;

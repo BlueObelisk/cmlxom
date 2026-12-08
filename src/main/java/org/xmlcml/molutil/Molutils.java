@@ -20,7 +20,8 @@ import java.util.ArrayList;
 
 import java.util.List;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.cml.base.CMLConstants;
 import org.xmlcml.euclid.EuclidRuntimeException;
 import org.xmlcml.euclid.Point3;
@@ -34,7 +35,7 @@ import org.xmlcml.euclid.Vector3;
  */
 public abstract class Molutils extends java.lang.Object implements CMLConstants {
 
-    final static Logger logger = Logger.getLogger(Molutils.class.getName());
+    final static Logger logger = LoggerFactory.getLogger(Molutils.class.getName());
 
     /**
      * trigonal angle in radians
@@ -326,15 +327,14 @@ public abstract class Molutils extends java.lang.Object implements CMLConstants 
                 TETRAHEDRAL_ANGLE, };
 
         logger.info("\n\nadd ligands to atom with no ligands");
-        logger.info("add ligands to: " + pZero + "; length: " + length
-                + "; angle: " + angle);
+        logger.info("add ligands to: {}; length: {}; angle: {}", pZero, length, angle);
         for (int geometry = ANY; geometry <= TETRAHEDRAL; geometry++) {
-            logger.info("\nType of geometry: " + geometry + CMLConstants.S_COLON);
+            logger.info("\nType of geometry: {}{}", geometry, CMLConstants.S_COLON);
             try {
                 List<Point3> ligands = calculate3DCoordinates0(pZero, geometry,
                         length);
                 for (int i = 0; i < ligands.size(); i++) {
-                    logger.info("...ligand:" + ligands.get(i));
+                    logger.info("...ligand:{}", ligands.get(i));
                 }
             } catch (EuclidRuntimeException e) {
                 logger.info("Exception: " + e);
@@ -342,89 +342,64 @@ public abstract class Molutils extends java.lang.Object implements CMLConstants 
         }
 
         logger.info("\n\nadd ligands to atom with one ligand");
-        logger.info("add ligands to: " + pZero + "; length: " + length
-                + "; angle: " + angle);
-        logger.info("reference atom: " + pOne);
+        logger.info("add ligands to: {}; length: {}; angle: {}", pZero, length, angle);
+        logger.info("reference atom: {}", pOne);
         for (int geometry = LINEAR; geometry <= TETRAHEDRAL; geometry++) {
-            logger.info("\nType of geometry: " + geometry + CMLConstants.S_COLON);
+            logger.info("\nType of geometry: {}{}", geometry, CMLConstants.S_COLON);
             List<Point3> ligands = calculate3DCoordinates1(pZero, pOne,
                     pStaggered, geometry, length, angles[geometry - 2]);
             for (int i = 0; i < ligands.size(); i++) {
-                logger.info("...ligand:" + ligands.get(i));
+                logger.info("...ligand:{}", ligands.get(i));
             }
             for (int i = 0; i < ligands.size(); i++) {
-                logger.info("distance: ref-" + i + " = "
-                        + ligands.get(i).getDistanceFromPoint(pZero));
+                logger.info("distance: ref-{} = {}", i, ligands.get(i).getDistanceFromPoint(pZero));
             }
             for (int i = 0; i < ligands.size(); i++) {
                 for (int j = i + 1; j < ligands.size(); j++) {
-                    logger.info("angle: "
-                            + i
-                            + "-ref-"
-                            + j
-                            + " = "
-                            + Point3.getAngle(ligands.get(i), pZero,
-                                    ligands.get(j)));
+                    logger.info("angle: {}-ref-{} = {}", i, j, Point3.getAngle(ligands.get(i), pZero,
+                            ligands.get(j)));
                 }
-                logger.info("angle: lig-ref-refa = "
-                        + Point3.getAngle(ligands.get(i), pZero, pOne));
+                logger.info("angle: lig-ref-refa = {}", Point3.getAngle(ligands.get(i), pZero, pOne));
             }
             for (int i = 0; i < ligands.size(); i++) {
-                logger.info("torsion: "
-                        + i
-                        + "-ref-ref1-ref2 = "
-                        + Point3.getTorsion(ligands.get(i), pZero, pOne,
-                                pStaggered));
+                logger.info("torsion: {}-ref-ref1-ref2 = {}", i, Point3.getTorsion(ligands.get(i), pZero, pOne,
+                        pStaggered));
             }
         }
 
         logger.info("\n\nadd ligands to atom with two ligands");
-        logger.info("add ligands to: " + pZero + "; length: " + length
-                + "; angle: " + angle);
-        logger.info("reference atoms: " + pTwoa + CMLConstants.S_SLASH + pTwob);
+        logger.info("add ligands to: {}; length: {}; angle: {}", pZero, length, angle);
+        logger.info("reference atoms: {}{}{}", pTwoa, CMLConstants.S_SLASH, pTwob);
         for (int geometry = TRIGONAL; geometry <= TETRAHEDRAL; geometry++) {
-            logger.info("\nType of geometry: " + geometry + CMLConstants.S_COLON);
+            logger.info("\nType of geometry: {}{}", geometry, CMLConstants.S_COLON);
             List<Point3> ligands = calculate3DCoordinates2(pZero, pTwoa,
                     pTwob, geometry, length, angles[geometry - 2]);
             for (int i = 0; i < ligands.size(); i++) {
-                logger.info("...ligand:" + ligands.get(i));
+                logger.info("...ligand:{}", ligands.get(i));
             }
             for (int i = 0; i < ligands.size(); i++) {
-                logger.info("distance: ref-" + i + " = "
-                        + ligands.get(i).getDistanceFromPoint(pZero));
+                logger.info("distance: ref-{} = {}", i, ligands.get(i).getDistanceFromPoint(pZero));
             }
             for (int i = 0; i < ligands.size(); i++) {
                 for (int j = i + 1; j < ligands.size(); j++) {
-                    logger.info("angle: "
-                            + i
-                            + "-ref-"
-                            + j
-                            + " = "
-                            + Point3.getAngle(ligands.get(i), pZero,
-                                    ligands.get(j)));
+                    logger.info("angle: {}-ref-{} = {}", i, j, Point3.getAngle(ligands.get(i), pZero,
+                            ligands.get(j)));
                 }
-                logger.info("angle: lig-ref-refa = "
-                        + Point3.getAngle(ligands.get(i), pZero, pTwoa));
-                logger.info("angle: lig-ref-refb = "
-                        + Point3.getAngle(ligands.get(i), pZero, pTwob));
+                logger.info("angle: lig-ref-refa = {}", Point3.getAngle(ligands.get(i), pZero, pTwoa));
+                logger.info("angle: lig-ref-refb = {}", Point3.getAngle(ligands.get(i), pZero, pTwob));
             }
         }
 
         logger.info("\n\nadd ligand to atom with three ligands");
-        logger.info("reference atoms: " + pThreea + CMLConstants.S_SLASH + pThreeb + CMLConstants.S_SLASH
-                + pThreec);
+        logger.info("reference atoms: {}{}{}{}{}", pThreea, CMLConstants.S_SLASH, pThreeb, CMLConstants.S_SLASH, pThreec);
         Point3 ligand = calculate3DCoordinates3(pZero, pThreea, pThreeb,
                 pThreec, length);
-        logger.info("Ligand: " + ligand);
+        logger.info("Ligand: {}", ligand);
         logger
-                .info("distance: ref-lig = "
-                        + ligand.getDistanceFromPoint(pZero));
-        logger.info("angle: lig-ref-refa = "
-                + Point3.getAngle(ligand, pZero, pThreea));
-        logger.info("angle: lig-ref-refb = "
-                + Point3.getAngle(ligand, pZero, pThreeb));
-        logger.info("angle: lig-ref-refc = "
-                + Point3.getAngle(ligand, pZero, pThreec));
+                .info("distance: ref-lig = {}", ligand.getDistanceFromPoint(pZero));
+        logger.info("angle: lig-ref-refa = {}", Point3.getAngle(ligand, pZero, pThreea));
+        logger.info("angle: lig-ref-refb = {}", Point3.getAngle(ligand, pZero, pThreeb));
+        logger.info("angle: lig-ref-refc = {}", Point3.getAngle(ligand, pZero, pThreec));
     }
 
     /**
