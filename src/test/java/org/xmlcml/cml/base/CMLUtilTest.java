@@ -32,10 +32,10 @@ import nu.xom.Text;
 import nu.xom.XPathContext;
 
 import org.apache.commons.io.output.ByteArrayOutputStream;
-import org.apache.log4j.Level;
-import org.apache.log4j.Logger;
 import org.junit.Assert;
 import org.junit.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.cml.element.CMLCml;
 import org.xmlcml.euclid.EC;
 import org.xmlcml.euclid.Util;
@@ -47,10 +47,7 @@ import org.xmlcml.euclid.Util;
  * 
  */
 public class CMLUtilTest {
-	private static Logger LOG = Logger.getLogger(CMLUtilTest.class);
-	static {
-		LOG.setLevel(Level.DEBUG);
-	}
+	private static Logger LOG = LoggerFactory.getLogger(CMLUtilTest.class);
 
 	/**
 	 * Test method for 'org.xmlcml.cml.base.CMLUtil.checkPrefixedName(String)'

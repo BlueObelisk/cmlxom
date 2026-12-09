@@ -26,7 +26,8 @@ import nu.xom.Element;
 import nu.xom.Serializer;
 import nu.xom.UnavailableCharacterException;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.euclid.Util;
 
 /**
@@ -42,7 +43,7 @@ import org.xmlcml.euclid.Util;
  */
 public class CMLSerializer extends Serializer implements CMLConstants {
 
-    final static Logger logger = Logger.getLogger(CMLSerializer.class);
+    final static Logger logger = LoggerFactory.getLogger(CMLSerializer.class);
 
     ByteArrayOutputStream baos;
 

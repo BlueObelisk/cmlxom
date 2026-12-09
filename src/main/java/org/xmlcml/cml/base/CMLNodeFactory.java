@@ -26,7 +26,8 @@ import nu.xom.NodeFactory;
 import nu.xom.Nodes;
 import nu.xom.Text;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /** user-modifiable class supporting NodeFactory.
 *
@@ -35,7 +36,7 @@ import org.apache.log4j.Logger;
 
 */
 public class CMLNodeFactory extends NodeFactory implements CMLConstants {
-	private static Logger LOG = Logger.getLogger(CMLNodeFactory.class);
+	private static Logger LOG = LoggerFactory.getLogger(CMLNodeFactory.class);
 
 // fields;
 	
@@ -203,7 +204,7 @@ public class CMLNodeFactory extends NodeFactory implements CMLConstants {
 	            try {
     	            factoryElement = (CMLElement) newClass.newInstance();
     	        } catch (Exception e) {
-    	        	LOG.error("CLASS "+newClass);
+    	        	LOG.error("CLASS {}", newClass);
     	        	LOG.error(newClass.getName());
     	        	e.printStackTrace();
     	            throw new RuntimeException("Cannot instantiate because: "+name+"["+e+"]");

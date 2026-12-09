@@ -23,8 +23,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.apache.log4j.Level;
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.cml.base.CMLConstants;
 import org.xmlcml.cml.base.CMLElement;
 import org.xmlcml.cml.base.CMLElements;
@@ -40,10 +40,7 @@ import nu.xom.Nodes;
  */
 public class CMLAngle extends AbstractAngle {
 
-    private static Logger LOG = Logger.getLogger(CMLAngle.class);
-    static {
-    	LOG.setLevel(Level.DEBUG);
-    }
+    private static Logger LOG = LoggerFactory.getLogger(CMLAngle.class);
 
 	/** namespaced element name.*/
 	public final static String NS = C_E+TAG;

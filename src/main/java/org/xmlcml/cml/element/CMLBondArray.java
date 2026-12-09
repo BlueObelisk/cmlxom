@@ -24,7 +24,8 @@ import java.util.Map;
 import nu.xom.Element;
 import nu.xom.ParentNode;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.cml.base.CMLElements;
 
 /**
@@ -36,7 +37,7 @@ import org.xmlcml.cml.base.CMLElements;
  *
  */
 public class CMLBondArray extends AbstractBondArray {
-	private static Logger LOG = Logger.getLogger(CMLBondArray.class);
+	private static Logger LOG = LoggerFactory.getLogger(CMLBondArray.class);
 	
     /** namespaced element name.*/
     public final static String NS = C_E+TAG;

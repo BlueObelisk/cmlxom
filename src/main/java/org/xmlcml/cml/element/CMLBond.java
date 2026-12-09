@@ -24,7 +24,8 @@ import nu.xom.Element;
 import nu.xom.Node;
 import nu.xom.ParentNode;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.cml.attribute.IdAttribute;
 import org.xmlcml.cml.base.CMLConstants;
 import org.xmlcml.euclid.Point3;
@@ -60,7 +61,7 @@ public class CMLBond extends AbstractBond {
 		}
 	}
 
-	final static Logger logger = Logger.getLogger(CMLBond.class);
+	final static Logger logger = LoggerFactory.getLogger(CMLBond.class);
 
 	/** unspecified bond */
 	public final static String UNKNOWN_ORDER = "UNK";

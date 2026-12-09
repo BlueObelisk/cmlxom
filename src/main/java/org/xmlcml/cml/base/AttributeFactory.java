@@ -26,7 +26,8 @@ import java.util.Map;
 import nu.xom.Element;
 import nu.xom.Node;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * @author pm286
@@ -34,7 +35,7 @@ import org.apache.log4j.Logger;
  */
 public class AttributeFactory implements CMLConstants {
 
-    final static Logger LOG = Logger.getLogger(AttributeFactory.class);
+    final static Logger LOG = LoggerFactory.getLogger(AttributeFactory.class);
     // singleton
     /** singleton attribute factory */
 	public final static AttributeFactory attributeFactory = new AttributeFactory();
@@ -225,7 +226,7 @@ public class AttributeFactory implements CMLConstants {
         } else if (XSD_STRING.equals(typeS) && type.getIsList()) {
             newAtt = new StringArraySTAttribute(name);
         } else {
-            LOG.error("unknown attribute type " + type);
+            LOG.error("unknown attribute type {}", type);
         }
         return newAtt;
     }

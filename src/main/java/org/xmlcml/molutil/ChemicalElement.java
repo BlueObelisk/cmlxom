@@ -28,7 +28,8 @@ import nu.xom.Document;
 import nu.xom.Element;
 import nu.xom.Elements;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.cml.base.CMLUtil;
 
 //import jumbo.euclid.RealArray;
@@ -163,7 +164,7 @@ public class ChemicalElement {
             return (elSym != null && elSym.equals(value));
         }
     };
-    final static Logger logger = Logger.getLogger(ChemicalElement.class);
+    final static Logger logger = LoggerFactory.getLogger(ChemicalElement.class);
 
     /**
      * maximum number of elements.
@@ -946,25 +947,25 @@ public class ChemicalElement {
     public static void debug(ChemicalElement el) {
 
         logger.info("ChemicalElement:");
-        logger.info(" > AS: " + el.getSymbol());
-        logger.info(" > Atomic number: " + el.getAtomicNumber());
-        logger.info(" > Group: " + el.getGroup());
-        logger.info(" > Period: " + el.getPeriod());
-        logger.info(" > Atomic weight: " + el.getAtomicWeight());
-        logger.info(" > Main isotope: " + el.getMainIsotope());
-        logger.info(" > Valence electrons: " + el.getValenceElectrons());
-        logger.info(" > Ground state config: " + el.getElectronicGroundState());
-        logger.info(" > Electronegativity: " + el.getElectronegativity());
-        logger.info(" > Atomic radius: " + el.getAtomicRadius());
-        logger.info(" > Covalent radius: " + el.getCovalentRadius());
-        logger.info(" > Van-der-Waal's radius: " + el.getVDWRadius());
+        logger.info(" > AS: {}", el.getSymbol());
+        logger.info(" > Atomic number: {}", el.getAtomicNumber());
+        logger.info(" > Group: {}", el.getGroup());
+        logger.info(" > Period: {}", el.getPeriod());
+        logger.info(" > Atomic weight: {}", el.getAtomicWeight());
+        logger.info(" > Main isotope: {}", el.getMainIsotope());
+        logger.info(" > Valence electrons: {}", el.getValenceElectrons());
+        logger.info(" > Ground state config: {}", el.getElectronicGroundState());
+        logger.info(" > Electronegativity: {}", el.getElectronegativity());
+        logger.info(" > Atomic radius: {}", el.getAtomicRadius());
+        logger.info(" > Covalent radius: {}", el.getCovalentRadius());
+        logger.info(" > Van-der-Waal's radius: {}", el.getVDWRadius());
         logger.info(" > Isotopes:");
         int[] isoMass = el.getIsotopeMasses();
         double[] isoAbun = el.getIsotopeAbundances();
         for (int i = 0; i < isoMass.length; i++) {
-            logger.info(" >     " + isoMass[i] + " (" + isoAbun[i] + "%)");
+            logger.info(" >     {} ({}%)", isoMass[i], isoAbun[i]);
         }
-        logger.info(" > Color: " + el.getColor().toString());
+        logger.info(" > Color: {}", el.getColor().toString());
         logger.info("----------------------------------------");
     }
 

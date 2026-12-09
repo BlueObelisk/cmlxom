@@ -21,8 +21,9 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import org.apache.log4j.Logger;
 import org.junit.Assert;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.cml.base.CMLBuilder;
 import org.xmlcml.cml.base.CMLConstants;
 import org.xmlcml.cml.base.CMLUtil;
@@ -43,7 +44,7 @@ import org.xmlcml.euclid.Point3;
 import org.xmlcml.euclid.Vector3;
 
 public class CMLAssert {
-	private static final Logger LOG = Logger.getLogger(CMLAssert.class);
+	private static final Logger LOG = LoggerFactory.getLogger(CMLAssert.class);
 
 	/**
 	 * tests equality against list of ids. (order of elements in set is

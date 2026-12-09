@@ -19,7 +19,8 @@ package org.xmlcml.cml.base;
 import nu.xom.Attribute;
 import nu.xom.NamespaceConflictException;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * generic subclassed Attribute for CML elements. often further subclassed into
@@ -36,7 +37,7 @@ import org.apache.log4j.Logger;
  */
 public class CMLAttribute extends Attribute implements CMLConstants {
 
-    final static Logger logger = Logger.getLogger(CMLAttribute.class);
+    final static Logger logger = LoggerFactory.getLogger(CMLAttribute.class);
 
 	public static final String CONSTANT_TO_SI = "constantToSI";
     public final static String CONVENTION = "convention";

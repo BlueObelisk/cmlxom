@@ -38,7 +38,8 @@ import nu.xom.Elements;
 import nu.xom.Nodes;
 import nu.xom.Text;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.cml.base.CMLAttribute;
 import org.xmlcml.cml.base.CMLBuilder;
 import org.xmlcml.cml.base.CMLConstants;
@@ -67,7 +68,7 @@ import org.xmlcml.molutil.ChemicalElement.AS;
  */
 public class CMLFormula extends AbstractFormula {
 
-	private static Logger LOG = Logger.getLogger(CMLFormula.class);
+	private static Logger LOG = LoggerFactory.getLogger(CMLFormula.class);
 	
 	public final static String SMILES = "SMILES";
 	public final static String SMILES1 = "cml:smiles";
@@ -219,7 +220,7 @@ public class CMLFormula extends AbstractFormula {
 		}
 	}
 
-	static Logger logger = Logger.getLogger(CMLFormula.class);
+	static Logger logger = LoggerFactory.getLogger(CMLFormula.class);
 
 	// only edit insertion module!
 

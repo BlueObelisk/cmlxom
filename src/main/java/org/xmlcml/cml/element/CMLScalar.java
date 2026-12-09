@@ -19,8 +19,9 @@ package org.xmlcml.cml.element;
 import java.text.ParseException;
 
 import nu.xom.Element;
-import org.apache.log4j.Logger;
 import org.joda.time.DateTime;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.cml.attribute.DictRefAttribute;
 import org.xmlcml.cml.attribute.NamespaceRefAttribute;
 import org.xmlcml.cml.base.CMLConstants;
@@ -40,7 +41,7 @@ import org.xmlcml.euclid.Util;
  */
 public class CMLScalar extends AbstractScalar implements HasUnits, HasScalar, HasDictRef, HasDataType {
 	@SuppressWarnings("unused")
-	private static Logger LOG = Logger.getLogger(CMLScalar.class);
+	private static Logger LOG = LoggerFactory.getLogger(CMLScalar.class);
 
 	/** namespaced element name. */
 	public final static String NS = C_E + TAG;

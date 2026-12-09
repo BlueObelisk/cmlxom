@@ -27,7 +27,8 @@ import java.util.Map;
 import nu.xom.Element;
 import nu.xom.Node;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 
 /**
@@ -35,7 +36,7 @@ import org.apache.log4j.Logger;
  *
  */
 public class TypeGenerator extends AbstractGenerator {
-	private static Logger LOG = Logger.getLogger(TypeGenerator.class);
+	private static Logger LOG = LoggerFactory.getLogger(TypeGenerator.class);
 
 	Map<String, CMLType> map;
 	/**

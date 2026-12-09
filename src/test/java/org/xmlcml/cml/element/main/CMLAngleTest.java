@@ -24,10 +24,11 @@ import java.util.Map;
 
 import nu.xom.Element;
 
-import org.apache.log4j.Logger;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.cml.base.CMLConstants;
 import org.xmlcml.cml.base.CMLXOMTestUtils;
 import org.xmlcml.cml.element.CMLAngle;
@@ -46,7 +47,7 @@ import org.xmlcml.euclid.test.StringTestBase;
  */
 
 public class CMLAngleTest {
-	private static Logger LOG = Logger.getLogger(CMLAngleTest.class);
+	private static Logger LOG = LoggerFactory.getLogger(CMLAngleTest.class);
 
 	String s1 = CMLConstants.S_EMPTY + "<cml " + CMLConstants.CML_XMLNS + ">" + " <molecule id='m1'>"
 			+ "  <atomArray>" + "   <atom id='a1' x3='1.0' y3='0.0' z3='0.0'/>"

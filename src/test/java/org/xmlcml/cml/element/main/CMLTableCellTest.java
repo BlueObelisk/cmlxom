@@ -180,7 +180,7 @@ public class CMLTableCellTest extends AbstractTableBase {
 			Assert.fail("Should not throw IOException");
 		} catch (ParsingException e) {
 			e.printStackTrace();
-			logger.error("Parse exception " + e.getMessage());
+			logger.error("Parse exception {}", e.getMessage());
 			Assert.fail("Should not throw ParsingException" + e.getCause());
 		}
 		tableContent = (CMLTableContent)CMLXOMTestUtils.parseValidString(tableContentS);

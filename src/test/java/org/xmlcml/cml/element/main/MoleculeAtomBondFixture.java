@@ -23,10 +23,11 @@ import java.util.List;
 import nu.xom.Document;
 import nu.xom.ParsingException;
 
-import org.apache.log4j.Logger;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.cml.base.CMLBuilder;
 import org.xmlcml.cml.base.CMLConstants;
 import org.xmlcml.cml.base.CMLUtil;
@@ -54,7 +55,7 @@ public final class MoleculeAtomBondFixture {
 		}
 	}
 	
-	final static Logger logger = Logger.getLogger(MoleculeAtomBondFixture.class
+	final static Logger logger = LoggerFactory.getLogger(MoleculeAtomBondFixture.class
 			.getName());
 
 	Document xmlDocument = null;

@@ -26,7 +26,8 @@ import java.util.Set;
 
 import nu.xom.Element;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.cml.base.CMLConstants;
 import org.xmlcml.cml.base.CMLElement;
 import org.xmlcml.cml.element.CMLMap.Direction;
@@ -48,7 +49,7 @@ import org.xmlcml.molutil.ChemicalElement.AS;
  */
 public class CMLAtomSet extends AbstractAtomSet {
 
-    final static Logger logger = Logger.getLogger(CMLAtomSet.class);
+    final static Logger logger = LoggerFactory.getLogger(CMLAtomSet.class);
 	/** namespaced element name.*/
 	public final static String NS = C_E+TAG;
 

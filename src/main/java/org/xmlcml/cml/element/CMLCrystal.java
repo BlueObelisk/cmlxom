@@ -513,7 +513,7 @@ public class CMLCrystal extends AbstractCrystal {
         for (int i = 0; i < 6; i++) {
             temp[i] = (Double.valueOf(paramElements.get(i).getXMLContent())).doubleValue();
         }
-        LOG.trace("cell values "+new RealArray(temp));
+        LOG.trace("cell values {}", new RealArray(temp));
         return temp;
     }
 

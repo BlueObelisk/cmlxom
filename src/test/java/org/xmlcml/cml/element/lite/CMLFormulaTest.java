@@ -28,10 +28,11 @@ import nu.xom.Element;
 import nu.xom.Node;
 import nu.xom.ParsingException;
 
-import org.apache.log4j.Logger;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xmlcml.cml.base.CMLAttribute;
 import org.xmlcml.cml.base.CMLBuilder;
 import org.xmlcml.cml.base.CMLConstants;
@@ -62,7 +63,7 @@ import org.xmlcml.molutil.ChemicalElement.AS;
 public class CMLFormulaTest {
 	MoleculeAtomBondFixture fixture = new MoleculeAtomBondFixture();
 
-	private static Logger LOG = Logger.getLogger(CMLFormulaTest.class);
+	private static Logger LOG = LoggerFactory.getLogger(CMLFormulaTest.class);
 	// built in xom;
 	CMLFormula xomForm1 = null;
 	CMLFormula xomForm2 = null;
@@ -110,7 +111,7 @@ public class CMLFormulaTest {
 			Assert.fail("Should not throw IOException");
 		} catch (ParsingException e) {
 			e.printStackTrace();
-			LOG.error("Parse exception " + e.getMessage());
+			LOG.error("Parse exception {}", e.getMessage());
 			Assert.fail("Should not throw ParsingException" + e.getCause());
 		}
 		xmlForm1 = (CMLFormula) xmlForm1Doc.getRootElement();

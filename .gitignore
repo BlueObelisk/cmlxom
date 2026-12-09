@@ -5,3 +5,5 @@ foo
 .gitignore~
 ^target/.*
 /target/
+*versionsBackup
+deps.log
